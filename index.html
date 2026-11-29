@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Inventory Book</title>
+<meta name="theme-color" content="#14181F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Inventory Book">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="root">
+
+  <!-- Home -->
+  <section id="home" class="screen">
+    <div class="home-art" aria-hidden="true">
+      <div class="mini-book">
+        <div class="mb-page l"><i></i><i></i></div>
+        <div class="mb-page r"><i></i><i></i></div>
+        <div class="mb-leaf"></div>
+      </div>
+    </div>
+    <div class="home-menu">
+      <h1>Inventory Book</h1>
+      <p class="tag">Your inventory, in your pocket.</p>
+      <button class="btn primary big" id="newBookBtn">＋&nbsp; New book</button>
+      <button class="btn big" id="savedBooksBtn">Saved books</button>
+      <button class="link" id="continueBtn" hidden></button>
+    </div>
+  </section>
+
+  <!-- Saved books -->
+  <section id="shelf" class="screen" hidden>
+    <div class="topbar">
+      <button class="btn small" id="shelfHome">‹&nbsp; Home</button>
+      <h2>Saved books</h2>
+      <button class="btn small primary" id="shelfNew">＋ New book</button>
+    </div>
+    <div id="shelfList"></div>
+  </section>
+
+  <!-- Reading a book -->
+  <section id="reader" class="screen" hidden>
+    <div class="stage" id="stage">
+      <div class="side-col">
+        <button class="round" id="readerBack" aria-label="Back to your books">‹</button>
+        <div class="lbl">Books</div>
+        <div class="grow"></div>
+        <button class="nav" id="prevBtn" aria-label="Previous page">‹</button>
+        <div class="grow"></div>
+        <button class="round small" id="shareBtn" aria-label="Share this book">⇪</button>
+        <div class="lbl">Share</div>
+      </div>
+      <div id="book">
+        <div class="slot left" id="leftSlot"></div>
+        <div class="slot right" id="rightSlot"></div>
+        <div class="leaf" id="leaf" hidden>
+          <div class="face front" id="leafFront"></div>
+          <div class="face back" id="leafBack"></div>
+        </div>
+      </div>
+      <div class="side-col">
+        <button class="round" id="pagesBtn" aria-label="Jump to a page">▦</button>
+        <div class="lbl">Pages</div>
+        <div class="grow"></div>
+        <button class="nav" id="nextBtn" aria-label="Next page">›</button>
+        <div class="grow"></div>
+        <div class="lbl pageinfo" id="pageInfo"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add a photo -->
+  <div class="overlay" id="sheet" hidden>
+    <div class="box">
+      <div class="box-title" id="sheetTitle">Add a photo</div>
+      <button class="btn big primary" id="camBtn">📷&nbsp; Take a photo</button>
+      <button class="btn big" id="galBtn">🖼️&nbsp; Choose from gallery</button>
+      <button class="link" id="sheetCancel">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Dialogs (with an on-screen keyboard when the app is turned sideways on an upright phone) -->
+  <div class="overlay" id="modal" hidden>
+    <div class="box" id="modalBox">
+      <div class="box-title" id="modalTitle"></div>
+      <div class="box-text" id="modalText"></div>
+      <input id="modalInput" type="text" maxlength="60" autocomplete="off" autocorrect="off" enterkeyhint="done">
+      <div id="fakeInput" class="fake-input" hidden><span id="fakeText"></span><span class="caret"></span></div>
+      <div class="box-buttons">
+        <button class="btn" id="modalCancel">Cancel</button>
+        <button class="btn primary" id="modalOk">OK</button>
+      </div>
+    </div>
+    <div class="kbd" id="kbd" hidden></div>
+  </div>
+
+  <!-- Full-screen photo -->
+  <div class="overlay dark" id="viewer" hidden>
+    <img id="viewerImg" alt="">
+    <div class="viewer-label" id="viewerLabel"></div>
+    <button class="viewer-close" id="viewerClose" aria-label="Close">✕</button>
+  </div>
+
+  <!-- Jump to a page -->
+  <div class="overlay" id="grid" hidden>
+    <div class="grid-box">
+      <div class="topbar">
+        <div class="grid-sub" id="gridSub"></div>
+        <h2>Jump to a page</h2>
+        <button class="btn small" id="gridClose">Done</button>
+      </div>
+      <div id="gridList"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+<input type="file" id="galIn" accept="image/*" multiple hidden>
+
+<script src="firebase-config.js"></script>
+<script src="db.js"></script>
+<script src="share.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

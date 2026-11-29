@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "shares": {
+      "$shareId": {
+        ".read": true,
+        "meta": {
+          ".write": "auth != null && !data.exists() && newData.child('owner').val() === auth.uid",
+          ".validate": "newData.hasChildren(['owner', 'name', 'pages', 'created'])"
+        },
+        "p": {
+          "$page": {
+            ".write": "auth != null && !data.exists() && root.child('shares').child($shareId).child('meta').child('owner').val() === auth.uid",
+            ".validate": "newData.isString() && newData.val().length < 3000000"
+          }
+        },
+        "done": {
+          ".write": "auth != null && !data.exists() && root.child('shares').child($shareId).child('meta').child('owner').val() === auth.uid"
+        }
+      }
+    }
+  }
+}
